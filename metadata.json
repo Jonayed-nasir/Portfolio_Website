@@ -1,0 +1,6 @@
+{
+  "name": "AI Automation & Full Stack Portfolio",
+  "description": "Personal portfolio for an AI Automation Specialist and Full Stack Developer, featuring the SaaS product New Smart Agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
