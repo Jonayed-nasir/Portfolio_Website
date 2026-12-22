@@ -105,10 +105,582 @@ html[lang="bn"] .font-script {
   transform: translateY(0);
 }
 
+/* Apple-inspired liquid glass specular sheen sweep on hover */
+.apple-gloss-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-gloss-sweep::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 64%
+  );
+  transform: translateX(-115%) rotate(4deg);
+  transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.group:hover .apple-gloss-sweep::after,
+.group:focus-visible .apple-gloss-sweep::after {
+  transform: translateX(115%) rotate(4deg);
+  opacity: 1;
+}
+
+/* Spotlight modal smooth scale-in */
+@keyframes spotlight-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-spotlight-in {
+  animation: spotlight-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-fade {
+  animation: backdrop-fade 200ms ease-out forwards;
+}
+
+/* New Smart Agent live animated commercial keyframes (9s synchronized loop) */
+@keyframes nsa-orb-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nsa-orb-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes nsa-orb-pulse {
+  0%, 100% {
+    transform: scale(0.93);
+    opacity: 0.86;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes nsa-radar-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.58;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+@keyframes nsa-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes nsa-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -12px, 0) scale(1.05);
+  }
+}
+
+@keyframes nsa-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0.5deg);
+  }
+  50% {
+    transform: translate3d(-4px, 9px, 0) rotate(-0.5deg);
+  }
+}
+
+@keyframes nsa-ribbon-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes nsa-studio-beam {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  55% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nsa-typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-3px) scale(1.24);
+    opacity: 1;
+  }
+}
+
+@keyframes nsa-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes nsa-arrow-flow {
+  0% {
+    stroke-dashoffset: 560;
+    opacity: 0.1;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.1;
+  }
+}
+
+@keyframes nsa-pill-shimmer {
+  0%, 22% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.9;
+  }
+  62% {
+    transform: translateX(270%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(270%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nsa-line-shimmer {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nsa-sparkle {
+  0%, 100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.25) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* 9-second synchronized commercial text recreation sequence */
+@keyframes nsa-logo-seq {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.82);
+  }
+  9% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.02);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  94%, 100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+}
+
+@keyframes nsa-kicker-seq {
+  0%, 4% {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.34em;
+  }
+  14%, 84% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.2em;
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-8px);
+    letter-spacing: 0.24em;
+  }
+}
+
+@keyframes nsa-headline-1-seq {
+  0%, 9% {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  20%, 84% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes nsa-headline-2-seq {
+  0%, 14% {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  25%, 84% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes nsa-headline-sheen {
+  0%, 34% {
+    background-position: 140% 50%;
+  }
+  62%, 100% {
+    background-position: -60% 50%;
+  }
+}
+
+@keyframes nsa-pill-seq {
+  0%, 21% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.84);
+  }
+  29% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.045);
+  }
+  34%, 84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+}
+
+@keyframes nsa-phrase-1-seq {
+  0%, 31% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  40%, 84% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nsa-phrase-2-seq {
+  0%, 37% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  46%, 84% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nsa-phrase-3-seq {
+  0%, 44% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  53%, 84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+
+@keyframes nsa-underline-seq {
+  0%, 48% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  58%, 82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+.nsa-ad-container {
+  container-type: inline-size;
+}
+
+.nsa-orb-spin-cw {
+  animation: nsa-orb-spin-cw 11s linear infinite;
+}
+
+.nsa-orb-spin-ccw {
+  animation: nsa-orb-spin-ccw 8.5s linear infinite;
+}
+
+.nsa-orb-pulse {
+  animation: nsa-orb-pulse 3.2s ease-in-out infinite;
+}
+
+.nsa-radar-ring {
+  animation: nsa-radar-ring 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-float-a {
+  animation: nsa-float-a 4.4s ease-in-out infinite;
+}
+
+.nsa-float-b {
+  animation: nsa-float-b 5s ease-in-out infinite;
+}
+
+.nsa-float-c {
+  animation: nsa-float-c 5.6s ease-in-out infinite;
+}
+
+.nsa-ribbon-drift {
+  animation: nsa-ribbon-drift 7s ease-in-out infinite;
+}
+
+.nsa-studio-beam {
+  animation: nsa-studio-beam 7.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-logo-seq {
+  animation: nsa-logo-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-kicker-seq {
+  animation: nsa-kicker-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-headline-1-seq {
+  animation: nsa-headline-1-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-headline-2-seq {
+  animation: nsa-headline-2-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-headline-sheen {
+  background: linear-gradient(
+    110deg,
+    #0a3434 22%,
+    #0a3434 40%,
+    #14c9b8 50%,
+    #0a3434 60%,
+    #0a3434 78%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    nsa-headline-2-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite,
+    nsa-headline-sheen 9s ease-in-out infinite;
+}
+
+.nsa-pill-seq {
+  animation: nsa-pill-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-pill-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: nsa-pill-shimmer 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.nsa-phrase-1-seq {
+  display: inline-block;
+  animation: nsa-phrase-1-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-phrase-2-seq {
+  display: inline-block;
+  animation: nsa-phrase-2-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-phrase-3-seq {
+  display: inline-block;
+  animation: nsa-phrase-3-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-underline-seq {
+  transform-origin: left center;
+  animation: nsa-underline-seq 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nsa-typing-dot {
+  animation: nsa-typing-dot 1.4s ease-in-out infinite;
+}
+
+.nsa-bar-pulse {
+  transform-origin: bottom;
+  animation: nsa-bar-pulse 1.9s ease-in-out infinite;
+}
+
+.nsa-arrow-flow {
+  stroke-dasharray: 140 420;
+  animation: nsa-arrow-flow 3.1s ease-in-out infinite;
+}
+
+.nsa-line-shimmer {
+  transform-origin: left center;
+  animation: nsa-line-shimmer 2.8s ease-in-out infinite;
+}
+
+.nsa-sparkle {
+  animation: nsa-sparkle 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .apple-gloss-sweep::after,
+  .nsa-pill-shimmer::after,
+  .nsa-studio-beam {
+    display: none;
+  }
+
+  .animate-spotlight-in,
+  .animate-backdrop-fade,
+  .nsa-orb-spin-cw,
+  .nsa-orb-spin-ccw,
+  .nsa-orb-pulse,
+  .nsa-radar-ring,
+  .nsa-float-a,
+  .nsa-float-b,
+  .nsa-float-c,
+  .nsa-ribbon-drift,
+  .nsa-logo-seq,
+  .nsa-kicker-seq,
+  .nsa-headline-1-seq,
+  .nsa-headline-2-seq,
+  .nsa-headline-sheen,
+  .nsa-pill-seq,
+  .nsa-phrase-1-seq,
+  .nsa-phrase-2-seq,
+  .nsa-phrase-3-seq,
+  .nsa-underline-seq,
+  .nsa-typing-dot,
+  .nsa-bar-pulse,
+  .nsa-arrow-flow,
+  .nsa-line-shimmer,
+  .nsa-sparkle {
+    animation: none;
+  }
+
+  .nsa-headline-sheen {
+    color: #0a3434;
+    background: none;
   }
 }

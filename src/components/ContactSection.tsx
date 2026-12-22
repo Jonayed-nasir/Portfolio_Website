@@ -103,87 +103,91 @@ export function ContactSection() {
               {t.availability}
             </p>
 
-            <div className="mt-8 space-y-3">
-              <div className="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] px-4 py-3.5 flex items-center gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#E11D24] flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" />
+            <div className="mt-8 space-y-3.5">
+              <a
+                href={`mailto:${owner.email}`}
+                className="group rounded-[22px] bg-[#F5F5F7] px-5 py-4 flex items-center gap-4 shadow-[0_14px_30px_-22px_rgba(17,19,23,0.18),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-22px_rgba(17,19,23,0.24),inset_0_1px_0_rgba(255,255,255,1)]"
+              >
+                <span className="w-11 h-11 rounded-[14px] bg-white text-[#E11D24] flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(17,19,23,0.14)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+                  <Mail className="w-4.5 h-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#666D76]">
+                  <p className="text-[11px] font-semibold tracking-[0.04em] text-[#666D76]">
                     {t.emailLabel}
                   </p>
-                  {owner.email ? (
-                    <a
-                      href={`mailto:${owner.email}`}
-                      className="text-sm font-bold text-[#111317] hover:text-[#E11D24] transition-colors truncate block"
-                    >
-                      {owner.email}
-                    </a>
-                  ) : (
-                    <p className="text-sm text-[#666D76]">{t.emailPlaceholder}</p>
-                  )}
+                  <p className="text-[14.5px] font-bold text-[#111317] group-hover:text-[#E11D24] transition-colors truncate">
+                    {owner.email ?? t.emailPlaceholder}
+                  </p>
                 </div>
-              </div>
+                <ArrowUpRight className="w-4 h-4 text-[#A1A8B3] group-hover:text-[#E11D24] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </a>
 
-              <div className="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] px-4 py-3.5 flex items-center gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#E11D24] flex items-center justify-center shrink-0">
-                  <Globe className="w-4 h-4" />
+              <a
+                href={featuredProduct.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-[22px] bg-[#F5F5F7] px-5 py-4 flex items-center gap-4 shadow-[0_14px_30px_-22px_rgba(17,19,23,0.18),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-22px_rgba(17,19,23,0.24),inset_0_1px_0_rgba(255,255,255,1)]"
+              >
+                <span className="w-11 h-11 rounded-[14px] bg-white text-[#E11D24] flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(17,19,23,0.14)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+                  <Globe className="w-4.5 h-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#666D76]">
+                  <p className="text-[11px] font-semibold tracking-[0.04em] text-[#666D76]">
                     {t.websiteLabel}
                   </p>
-                  <a
-                    href={featuredProduct.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-bold text-[#111317] hover:text-[#E11D24] transition-colors"
-                  >
+                  <p className="text-[14.5px] font-bold text-[#111317] group-hover:text-[#E11D24] transition-colors truncate">
                     {featuredProduct.domainLabel}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  </p>
                 </div>
-              </div>
+                <ArrowUpRight className="w-4 h-4 text-[#A1A8B3] group-hover:text-[#E11D24] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </a>
 
-              <div className="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] px-4 py-3.5 flex items-center gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#E11D24] flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4" />
+              <div className="rounded-[22px] bg-[#F5F5F7] px-5 py-4 flex items-center gap-4 shadow-[0_14px_30px_-22px_rgba(17,19,23,0.18),inset_0_1px_0_rgba(255,255,255,0.92)]">
+                <span className="w-11 h-11 rounded-[14px] bg-white text-[#E11D24] flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(17,19,23,0.14)]">
+                  <MapPin className="w-4.5 h-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#666D76]">
+                  <p className="text-[11px] font-semibold tracking-[0.04em] text-[#666D76]">
                     {t.locationLabel}
                   </p>
-                  <p className="text-sm text-[#666D76]">{t.locationPlaceholder}</p>
+                  <p className="text-[14.5px] font-bold text-[#111317] truncate">
+                    {t.locationPlaceholder}
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#666D76] mb-3">
+            <div className="mt-8">
+              <p className="text-[11.5px] font-semibold tracking-[0.06em] text-[#666D76] mb-3">
                 {t.socialHeading}
               </p>
-              <div className="flex flex-wrap gap-2 text-sm">
-                {socialSlots.map((slot) =>
-                  slot.href ? (
-                    <a
-                      key={slot.id}
-                      href={slot.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] font-bold text-[#111317] hover:border-[#E11D24] hover:text-[#E11D24] transition-colors"
-                    >
-                      {slot.label}
-                    </a>
-                  ) : (
-                    <span
-                      key={slot.id}
-                      className="px-4 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-[#666D76] text-xs font-medium"
-                      title={t.notAdded}
-                    >
-                      {slot.label}
-                    </span>
-                  )
-                )}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px]">
+                {socialSlots.map((slot, idx) => (
+                  <span key={slot.id} className="inline-flex items-center gap-4">
+                    {slot.href ? (
+                      <a
+                        href={slot.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#111317] hover:text-[#E11D24] transition-colors"
+                      >
+                        {slot.label}
+                      </a>
+                    ) : (
+                      <span
+                        className="font-medium text-[#8B929E]"
+                        title={t.notAdded}
+                      >
+                        {slot.label}
+                      </span>
+                    )}
+                    {idx < socialSlots.length - 1 && (
+                      <span aria-hidden="true" className="text-[#D4D8E0]">
+                        ·
+                      </span>
+                    )}
+                  </span>
+                ))}
               </div>
             </div>
           </Reveal>
@@ -191,9 +195,9 @@ export function ContactSection() {
           <Reveal delay={60} className="lg:col-span-7">
             <div
               id="inquiry-form"
-              className="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-7 md:p-9 scroll-mt-24"
+              className="rounded-[30px] bg-[#F5F5F7] p-7 sm:p-9 md:p-10 shadow-[0_28px_60px_-34px_rgba(17,19,23,0.22),inset_0_1px_0_rgba(255,255,255,0.92)] scroll-mt-24"
             >
-              <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-[#111317] mb-6">
+              <h3 className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#111317] mb-7">
                 {t.formTitle}
               </h3>
 
@@ -204,14 +208,14 @@ export function ContactSection() {
                     <span>{t.draftReady}</span>
                   </div>
                   <p className="text-xs text-[#666D76] mb-4">{t.draftNote}</p>
-                  <pre className="whitespace-pre-wrap text-sm text-[#111317] bg-white border border-[#ECEEF2] rounded-xl p-4 font-sans leading-relaxed">
+                  <pre className="whitespace-pre-wrap text-sm text-[#111317] bg-white rounded-[18px] p-5 font-sans leading-relaxed shadow-[0_8px_20px_-14px_rgba(17,19,23,0.16)]">
                     {submittedDraft}
                   </pre>
-                  <div className="mt-5 flex items-center gap-4">
+                  <div className="mt-6 flex items-center gap-4">
                     <button
                       type="button"
                       onClick={handleCopyDraft}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_12px_26px_-10px_rgba(225,29,36,0.55)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       {copied ? t.copiedDraft : t.copyDraft}
@@ -235,7 +239,7 @@ export function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-bold text-[#111317] mb-1.5">
+                      <label htmlFor="contact-name" className="block text-[12px] font-semibold text-[#4E5560] mb-2">
                         {t.labelName}
                       </label>
                       <input
@@ -244,12 +248,12 @@ export function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.placeholderName}
-                        className="w-full px-4 py-3 text-sm rounded-xl border border-[#DCE1E8] bg-white text-[#111317] focus:border-[#E11D24] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3.5 text-sm rounded-[14px] bg-white text-[#111317] shadow-[0_2px_8px_-4px_rgba(17,19,23,0.08)] ring-1 ring-inset ring-black/5 focus:ring-2 focus:ring-[#E11D24] focus:outline-none transition-all"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-bold text-[#111317] mb-1.5">
+                      <label htmlFor="contact-email" className="block text-[12px] font-semibold text-[#4E5560] mb-2">
                         {t.labelEmail}
                       </label>
                       <input
@@ -258,13 +262,13 @@ export function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.placeholderEmail}
-                        className="w-full px-4 py-3 text-sm rounded-xl border border-[#DCE1E8] bg-white text-[#111317] focus:border-[#E11D24] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3.5 text-sm rounded-[14px] bg-white text-[#111317] shadow-[0_2px_8px_-4px_rgba(17,19,23,0.08)] ring-1 ring-inset ring-black/5 focus:ring-2 focus:ring-[#E11D24] focus:outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-bold text-[#111317] mb-1.5">
+                    <label htmlFor="contact-message" className="block text-[12px] font-semibold text-[#4E5560] mb-2">
                       {t.labelMessage}
                     </label>
                     <textarea
@@ -273,20 +277,20 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t.placeholderMessage}
-                      className="w-full px-4 py-3 text-sm rounded-xl border border-[#DCE1E8] bg-white text-[#111317] focus:border-[#E11D24] focus:outline-none transition-colors resize-y"
+                      className="w-full px-4 py-3.5 text-sm rounded-[14px] bg-white text-[#111317] shadow-[0_2px_8px_-4px_rgba(17,19,23,0.08)] ring-1 ring-inset ring-black/5 focus:ring-2 focus:ring-[#E11D24] focus:outline-none transition-all resize-y"
                     />
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
+                    <p role="alert" className="text-sm text-red-700 bg-red-50/90 rounded-[14px] px-4 py-3 ring-1 ring-inset ring-red-200/80">
                       {error}
                     </p>
                   )}
 
-                  <div className="pt-1">
+                  <div className="pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_12px_26px_-8px_rgba(225,29,36,0.48)] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-[#111317] hover:bg-[#E11D24] rounded-full shadow-[0_14px_28px_-12px_rgba(17,19,23,0.45)] hover:shadow-[0_14px_28px_-10px_rgba(225,29,36,0.5)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       {t.sendBtn}
                       <ArrowRight className="w-4 h-4" />

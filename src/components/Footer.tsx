@@ -1,4 +1,4 @@
-import { Github, Globe, Linkedin, Youtube } from 'lucide-react';
+import { Github, Globe, Linkedin, Mail, Youtube } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolioConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
@@ -69,6 +69,16 @@ export function Footer() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {owner.email && (
+              <a
+                href={`mailto:${owner.email}`}
+                aria-label={owner.email}
+                title={owner.email}
+                className="w-8 h-8 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] hover:border-[#E11D24] hover:text-[#E11D24] text-[#111317] flex items-center justify-center transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+              </a>
+            )}
             <a
               href={featuredProduct.url}
               target="_blank"

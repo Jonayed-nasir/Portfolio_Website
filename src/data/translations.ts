@@ -93,18 +93,44 @@ export interface Translations {
     projectMeta: string;
     visitLink: string;
     readMore: string;
+    reelsKicker: string;
     videosHeading: string;
     videosSubtitle: string;
     videosCount: (count: number) => string;
+    sheetConnected: string;
+    refreshSheet: string;
+    refreshing: string;
+    connectSheetBtn: string;
     addVideoBtn: string;
     openYoutube: string;
+    playReel: string;
     remove: string;
     upcomingLabel: string;
+    prevReel: string;
+    nextReel: string;
     emptySlots: { index: string; label: string; sublabel: string }[];
     modalTitle: string;
     modalDesc: string;
+    tabSheet: string;
+    tabManual: string;
+    sheetUrlLabel: string;
+    sheetUrlPlaceholder: string;
+    sheetHelpTitle: string;
+    sheetHelpCols: string;
+    sheetHelpNote: string;
+    orderLabel: string;
+    orderSheet: string;
+    orderNewest: string;
+    syncBtn: string;
+    syncingBtn: string;
+    disconnectSheet: string;
+    errSheetUrl: string;
+    syncSuccess: (count: number) => string;
+    syncEmpty: string;
     fieldTitle: string;
     fieldTitlePlaceholder: string;
+    fieldCategory: string;
+    fieldCategoryPlaceholder: string;
     fieldUrl: string;
     fieldNote: string;
     fieldNoteOptional: string;
@@ -113,6 +139,7 @@ export interface Translations {
     errUrl: string;
     cancel: string;
     submit: string;
+    closePlayer: string;
   };
   contact: {
     bannerKicker: string;
@@ -352,37 +379,66 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     projects: {
       kicker: 'MY PORTFOLIO',
-      heading: 'Featured Projects & Demos',
+      heading: 'Featured Projects & Reels',
       subtitle:
-        'A focused look at my flagship SaaS product and upcoming video walkthroughs covering AI automation and full-stack builds.',
+        'My flagship SaaS platform alongside short-form YouTube Reels covering AI automation and full-stack builds.',
       viewProductLink: 'Visit New Smart Agent',
       projectMeta: 'Flagship SaaS Product',
       visitLink: 'Visit newsmartagent.com',
       readMore: 'View full showcase',
-      videosHeading: 'YouTube Showcase',
-      videosSubtitle: 'Real walkthroughs and demos appear here as they are published.',
-      videosCount: (count) => `${count} video${count === 1 ? '' : 's'} added.`,
-      addVideoBtn: 'Add YouTube Video',
+      reelsKicker: 'YOUTUBE REELS & SHORTS',
+      videosHeading: 'Short-Form Reels Showcase',
+      videosSubtitle: 'Published YouTube Reels and quick demos will appear here automatically.',
+      videosCount: (count) => `${count} reel${count === 1 ? '' : 's'} published.`,
+      sheetConnected: 'Synced from Google Sheet',
+      refreshSheet: 'Refresh',
+      refreshing: 'Syncing...',
+      connectSheetBtn: 'Connect Google Sheet',
+      addVideoBtn: 'Add Reel',
       openYoutube: 'Watch on YouTube',
+      playReel: 'Play Reel',
       remove: 'Remove',
       upcomingLabel: 'Coming soon',
+      prevReel: 'Previous reel',
+      nextReel: 'Next reel',
       emptySlots: [
-        { index: '01', label: 'Project Walkthrough', sublabel: 'SaaS demo slot' },
-        { index: '02', label: 'AI Automation Demo', sublabel: 'n8n & agent flow' },
-        { index: '03', label: 'Product Deep Dive', sublabel: 'Architecture tour' },
+        { index: '01', label: 'Project Walkthrough', sublabel: '9:16 vertical slot' },
+        { index: '02', label: 'AI Automation Short', sublabel: 'n8n & agent clip' },
+        { index: '03', label: 'Smart Support Reel', sublabel: 'SaaS feature demo' },
+        { index: '04', label: 'Build Breakdown', sublabel: 'Quick dev tip' },
       ],
-      modalTitle: 'Add YouTube Video',
-      modalDesc: 'Paste a published YouTube link to embed and preview it in this section.',
-      fieldTitle: 'Title',
-      fieldTitlePlaceholder: 'e.g. New Smart Agent Walkthrough',
-      fieldUrl: 'YouTube URL',
-      fieldNote: 'Description',
+      modalTitle: 'Manage YouTube Reels',
+      modalDesc: 'Sync multiple Reels automatically from Google Sheets or add a single Shorts link.',
+      tabSheet: 'Google Sheet Sync',
+      tabManual: 'Add Single Reel',
+      sheetUrlLabel: 'Google Sheet Share Link',
+      sheetUrlPlaceholder: 'https://docs.google.com/spreadsheets/d/...',
+      sheetHelpTitle: 'Recommended Sheet Columns (Row 1)',
+      sheetHelpCols: 'Title | YouTube URL | Category | Custom Thumbnail | Show',
+      sheetHelpNote:
+        'Set sheet sharing to "Anyone with the link → Viewer". Set Show to "NO" to hide any row.',
+      orderLabel: 'Display Order',
+      orderSheet: 'Sheet Order',
+      orderNewest: 'Newest First',
+      syncBtn: 'Sync Reels',
+      syncingBtn: 'Syncing...',
+      disconnectSheet: 'Disconnect Sheet',
+      errSheetUrl: 'Please enter a valid Google Sheets link (docs.google.com/spreadsheets/d/...).',
+      syncSuccess: (count) => `Synced ${count} reel${count === 1 ? '' : 's'} successfully.`,
+      syncEmpty: 'Connected, but no valid YouTube links were found in this sheet yet.',
+      fieldTitle: 'Reel Title',
+      fieldTitlePlaceholder: 'e.g. Automating Leads with n8n',
+      fieldCategory: 'Category',
+      fieldCategoryPlaceholder: 'e.g. AI Automation',
+      fieldUrl: 'YouTube Shorts / Video URL',
+      fieldNote: 'Short Note',
       fieldNoteOptional: '(optional)',
-      fieldNotePlaceholder: 'Brief summary of this video',
-      errTitle: 'Please enter a video title.',
-      errUrl: 'Please enter a valid YouTube URL.',
+      fieldNotePlaceholder: 'Brief summary shown under the player',
+      errTitle: 'Please enter a reel title.',
+      errUrl: 'Please enter a valid YouTube or Shorts URL.',
       cancel: 'Cancel',
-      submit: 'Add Video',
+      submit: 'Add Reel',
+      closePlayer: 'Close reel player',
     },
     contact: {
       bannerKicker: "LET'S TALK",
@@ -398,7 +454,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       emailPlaceholder: 'Not added yet',
       websiteLabel: 'Product',
       locationLabel: 'Location',
-      locationPlaceholder: 'Not added yet',
+      locationPlaceholder: 'Sadarpur, Faridpur, Dhaka',
       socialHeading: 'Social Profiles',
       notAdded: 'Not added yet',
       formTitle: 'Send a Message',
@@ -620,37 +676,66 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     projects: {
       kicker: 'আমার পোর্টফোলিও',
-      heading: 'ফিচার্ড প্রজেক্ট ও ডেমো',
+      heading: 'ফিচার্ড প্রজেক্ট ও রিলস',
       subtitle:
-        'আমার ফ্ল্যাগশিপ SaaS প্রোডাক্ট এবং আসন্ন এআই অটোমেশন ও ফুল-স্ট্যাক ভিডিও ওয়াকথ্রুগুলো এখানে সাজানো আছে।',
+        'আমার ফ্ল্যাগশিপ SaaS প্রোডাক্টের পাশাপাশি এআই অটোমেশন ও ফুল-স্ট্যাক ডেভেলপমেন্ট নিয়ে তৈরি শর্ট YouTube Reels শোকেস।',
       viewProductLink: 'New Smart Agent ভিজিট করুন',
       projectMeta: 'ফ্ল্যাগশিপ SaaS প্রোডাক্ট',
       visitLink: 'newsmartagent.com ভিজিট করুন',
       readMore: 'পূর্ণ শোকেস দেখুন',
-      videosHeading: 'ইউটিউব শোকেস',
-      videosSubtitle: 'প্রকাশিত হলে আসল ওয়াকথ্রু ও ডেমো ভিডিওগুলো এখানে যুক্ত হবে।',
-      videosCount: (count) => `${count}টি ভিডিও যুক্ত হয়েছে।`,
-      addVideoBtn: 'YouTube ভিডিও যোগ করুন',
+      reelsKicker: 'YOUTUBE REELS ও SHORTS',
+      videosHeading: 'রিলস শোকেস',
+      videosSubtitle: 'প্রকাশিত YouTube Reels ও শর্ট ডেমোগুলো এখানে অটোমেটিক দেখানো হবে।',
+      videosCount: (count) => `${count}টি রিলস প্রকাশিত হয়েছে।`,
+      sheetConnected: 'Google Sheet থেকে সিঙ্ক করা',
+      refreshSheet: 'রিফ্রেশ',
+      refreshing: 'সিঙ্ক হচ্ছে...',
+      connectSheetBtn: 'Google Sheet যুক্ত করুন',
+      addVideoBtn: 'রিলস যোগ করুন',
       openYoutube: 'YouTube-এ দেখুন',
+      playReel: 'রিলস চালু করুন',
       remove: 'সরান',
       upcomingLabel: 'শীঘ্রই আসছে',
+      prevReel: 'আগের রিলস',
+      nextReel: 'পরের রিলস',
       emptySlots: [
-        { index: '01', label: 'প্রজেক্ট ওয়াকথ্রু', sublabel: 'SaaS ডেমো স্লট' },
-        { index: '02', label: 'এআই অটোমেশন ডেমো', sublabel: 'n8n ও এজেন্ট ফ্লো' },
-        { index: '03', label: 'প্রোডাক্ট ডিপ ডাইভ', sublabel: 'আর্কিটেকচার ট্যুর' },
+        { index: '01', label: 'প্রজেক্ট ওয়াকথ্রু', sublabel: '৯:১৬ ভার্টিক্যাল স্লট' },
+        { index: '02', label: 'এআই অটোমেশন শর্ট', sublabel: 'n8n ও এজেন্ট ক্লিপ' },
+        { index: '03', label: 'স্মার্ট সাপোর্ট রিল', sublabel: 'SaaS ফিচার ডেমো' },
+        { index: '04', label: 'বিল্ড ব্রেকডাউন', sublabel: 'দ্রুত ডেভ টিপস' },
       ],
-      modalTitle: 'YouTube ভিডিও যোগ করুন',
-      modalDesc: 'এখানে প্রিভিউ দেখতে একটি প্রকাশিত YouTube লিংক পেস্ট করুন।',
-      fieldTitle: 'শিরোনাম',
-      fieldTitlePlaceholder: 'যেমন: New Smart Agent ওয়াকথ্রু',
-      fieldUrl: 'YouTube লিংক',
-      fieldNote: 'বিবরণ',
+      modalTitle: 'YouTube Reels ম্যানেজ করুন',
+      modalDesc: 'Google Sheet থেকে অটোমেটিক রিলস সিঙ্ক করুন অথবা একক Shorts লিংক যোগ করুন।',
+      tabSheet: 'Google Sheet সিঙ্ক',
+      tabManual: 'একক রিলস যোগ',
+      sheetUrlLabel: 'Google Sheet শেয়ার লিংক',
+      sheetUrlPlaceholder: 'https://docs.google.com/spreadsheets/d/...',
+      sheetHelpTitle: 'শিটের প্রথম রো-তে এই কলামগুলো রাখুন',
+      sheetHelpCols: 'Title | YouTube URL | Category | Custom Thumbnail | Show',
+      sheetHelpNote:
+        'শিট শেয়ারিং "Anyone with the link → Viewer" রাখুন। কোনো রিলস লুকাতে Show কলামে "NO" লিখুন।',
+      orderLabel: 'সিরিয়াল অর্ডার',
+      orderSheet: 'শিটের সিরিয়াল',
+      orderNewest: 'নতুনটা আগে',
+      syncBtn: 'রিলস সিঙ্ক করুন',
+      syncingBtn: 'সিঙ্ক হচ্ছে...',
+      disconnectSheet: 'শিট সংযোগ সরান',
+      errSheetUrl: 'অনুগ্রহ করে একটি সঠিক Google Sheets লিংক দিন (docs.google.com/spreadsheets/d/...)।',
+      syncSuccess: (count) => `মোট ${count}টি রিলস সফলভাবে সিঙ্ক হয়েছে।`,
+      syncEmpty: 'শিট যুক্ত হয়েছে, তবে এখনো কোনো সঠিক YouTube লিংক পাওয়া যায়নি।',
+      fieldTitle: 'রিলসের শিরোনাম',
+      fieldTitlePlaceholder: 'যেমন: n8n দিয়ে লিড অটোমেশন',
+      fieldCategory: 'ক্যাটাগরি',
+      fieldCategoryPlaceholder: 'যেমন: AI Automation',
+      fieldUrl: 'YouTube Shorts / ভিডিও লিংক',
+      fieldNote: 'সংক্ষিপ্ত বিবরণ',
       fieldNoteOptional: '(ঐচ্ছিক)',
-      fieldNotePlaceholder: 'ভিডিওর সংক্ষিপ্ত বিবরণ',
-      errTitle: 'অনুগ্রহ করে ভিডিওর শিরোনাম লিখুন।',
-      errUrl: 'অনুগ্রহ করে একটি সঠিক YouTube লিংক দিন।',
+      fieldNotePlaceholder: 'প্লেয়ারের নিচে দেখানোর জন্য সংক্ষিপ্ত তথ্য',
+      errTitle: 'অনুগ্রহ করে রিলসের শিরোনাম লিখুন।',
+      errUrl: 'অনুগ্রহ করে একটি সঠিক YouTube বা Shorts লিংক দিন।',
       cancel: 'বাতিল',
-      submit: 'ভিডিও যোগ করুন',
+      submit: 'রিলস যোগ করুন',
+      closePlayer: 'রিলস প্লেয়ার বন্ধ করুন',
     },
     contact: {
       bannerKicker: 'চলুন কথা বলি',
@@ -666,7 +751,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       emailPlaceholder: 'এখনো যুক্ত করা হয়নি',
       websiteLabel: 'প্রোডাক্ট',
       locationLabel: 'লোকেশন',
-      locationPlaceholder: 'এখনো যুক্ত করা হয়নি',
+      locationPlaceholder: 'সদরপুর, ফরিদপুর, ঢাকা',
       socialHeading: 'সোশ্যাল প্রোফাইল',
       notAdded: 'এখনো যুক্ত করা হয়নি',
       formTitle: 'বার্তা পাঠান',

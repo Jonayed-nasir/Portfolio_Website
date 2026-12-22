@@ -25,7 +25,10 @@ export interface VideoEntry {
   title: string;
   youtubeUrl: string;
   videoId: string;
+  category?: string;
+  thumbnailUrl?: string;
   note?: string;
+  source?: 'manual' | 'sheet';
 }
 
 export interface IntegrationItem {
@@ -54,9 +57,9 @@ export const PORTFOLIO_CONFIG = {
     roleTitle: 'AI Automation Specialist & Full Stack Developer',
     shortTagline: 'Designing intelligent systems and modern web products.',
     portraitUrl: '/assets/aistudio/jonayed-nasir_3ea91128.jpeg' as string | null,
-    locationPlaceholder: 'Add your location',
+    locationPlaceholder: 'Sadarpur, Faridpur, Dhaka',
     emailPlaceholder: 'Add your email address',
-    email: null as string | null,
+    email: 'support@newsmartagent.com' as string | null,
     availabilityNote: 'Open for AI automation builds, full-stack product work, and SaaS collaborations.',
   },
   about: {
@@ -246,8 +249,16 @@ export const PORTFOLIO_CONFIG = {
     },
   ] as SkillItem[],
   /**
-   * Add real YouTube videos here directly when ready, e.g.:
-   * { id: '1', title: 'New Smart Agent Demo', youtubeUrl: 'https://youtu.be/...', videoId: '...' }
+   * Optional Google Sheet link (set sharing to "Anyone with the link can view").
+   * Supported columns: Title | YouTube URL | Category | Custom Thumbnail | Show
+   * Leave null until supplied, or set REELS_SHEET_URL in server Secrets/.env.
+   */
+  reelsSheetUrl: null as string | null,
+  youtubeChannelUrl: null as string | null,
+  reelsOrder: 'sheet' as 'sheet' | 'newest',
+  /**
+   * Add real YouTube Reels/Shorts here directly when ready, e.g.:
+   * { id: '1', title: 'New Smart Agent Demo', youtubeUrl: 'https://youtube.com/shorts/...', videoId: '...' }
    */
   initialVideos: [] as VideoEntry[],
   socialSlots: [
@@ -311,4 +322,24 @@ export function extractYouTubeVideoId(url: string): string | null {
   }
 
   return null;
+}
+
+export function isSafeGoogleSheetUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url.trim());
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname.toLowerCase() === 'docs.google.com' &&
+      /\/spreadsheets\/d\/[a-zA-Z0-9_-]{20,100}/.test(parsed.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function getYouTubeThumbUrl(videoId: string, variant: 'vertical' | 'hq' = 'hq'): string {
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return '';
+  return variant === 'vertical'
+    ? `https://i.ytimg.com/vi/${videoId}/oar2.jpg`
+    : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }

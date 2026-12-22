@@ -13,6 +13,7 @@ import { PORTFOLIO_CONFIG } from '../data/portfolioConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { NewSmartAgentLogo } from './NewSmartAgentLogo';
+import { NewSmartAgentAnimatedAd } from './NewSmartAgentAnimatedAd';
 import { Reveal } from './Reveal';
 
 export function NewSmartAgentSection() {
@@ -130,19 +131,14 @@ export function NewSmartAgentSection() {
                 </div>
               </div>
 
-              {/* Crisp HD Cover Canvas inside the macOS Window */}
+              {/* Live Animated Commercial Cover inside the macOS Window */}
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label={t.expandCover}
-                className="group relative block w-full bg-[#EAF7F6] cursor-zoom-in overflow-hidden"
+                className="group relative block w-full bg-[#F1F8F7] cursor-zoom-in overflow-hidden text-left"
               >
-                <img
-                  src={featuredProduct.coverUrl}
-                  alt="New Smart Agent: AI-Powered Business Automation and Smart Customer Support"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto block object-cover transition-transform duration-500 ease-out group-hover:scale-[1.012]"
-                />
+                <NewSmartAgentAnimatedAd className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.012]" />
               </button>
 
               {/* Subtle macOS Status Footer */}
@@ -278,32 +274,27 @@ export function NewSmartAgentSection() {
       </div>
 
       {/* Fullscreen Lightbox */}
-      {lightboxOpen && featuredProduct.coverUrl && (
+      {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="New Smart Agent cover preview"
+          aria-label="New Smart Agent animated preview"
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightboxOpen(false);
           }}
-          className="fixed inset-0 z-[70] bg-black/88 p-4 md:p-10 flex items-center justify-center"
+          className="animate-backdrop-fade fixed inset-0 z-[70] bg-[#07090D]/82 backdrop-blur-2xl p-4 md:p-10 flex items-center justify-center"
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label={t.closeLightbox}
-            className="absolute top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            className="absolute top-5 right-5 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-xl ring-1 ring-inset ring-white/20 text-white transition-all duration-200 hover:scale-105 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="max-w-6xl w-full rounded-2xl overflow-hidden bg-white shadow-2xl">
-            <img
-              src={featuredProduct.coverUrl}
-              alt="New Smart Agent full-resolution cover preview"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto block max-h-[85vh] object-contain"
-            />
+          <div className="animate-spotlight-in max-w-6xl w-full rounded-[28px] overflow-hidden bg-white shadow-[0_38px_90px_-18px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+            <NewSmartAgentAnimatedAd />
           </div>
         </div>
       )}
