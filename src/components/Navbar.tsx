@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import { Mail, Menu, X } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolioConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { JonayedLogo } from './JonayedLogo';
+import { MagneticWrap } from './MotionPrimitives';
 
 const SECTION_IDS = ['top', 'skills', 'about', 'new-smart-agent', 'projects', 'contact'];
 
@@ -14,6 +16,9 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('top');
+  const scrolledRef = useRef(false);
+
+  const { scrollYProgress } = useScroll();
 
   const navLinks = [
     { id: 'top', label: t.home, href: '#top' },
@@ -26,8 +31,13 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 18);
-      if (window.scrollY < 160) setActiveId('top');
+      const y = window.scrollY;
+      const nextScrolled = y > 24;
+      if (scrolledRef.current !== nextScrolled) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      if (y < 160) setActiveId((prev) => (prev === 'top' ? prev : 'top'));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -58,31 +68,47 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-20 transition-all duration-200 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[#ECEEF2] shadow-[0_4px_20px_-14px_rgba(17,19,23,0.12)]'
-          : 'bg-[#F7F8FA] border-b border-transparent'
+      className={`sticky top-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        scrolled ? 'pt-2.5 px-2.5 sm:pt-3 sm:px-6' : 'pt-0 px-0'
       }`}
     >
-      <div className="max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+      {/* Direct GPU-synced razor-thin scroll progress bar */}
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 inset-x-0 h-[3px] z-[60] pointer-events-none origin-left bg-gradient-to-r from-[#E11D24] via-[#FF4D54] to-[#0F9B8E] will-change-transform"
+        style={{ scaleX: scrollYProgress }}
+      />
+
+      <div
+        className={`mx-auto w-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between gap-2 sm:gap-4 ${
+          scrolled
+            ? 'max-w-[1220px] h-14 sm:h-16 px-3 sm:px-6 rounded-full apple-glass-nav'
+            : 'max-w-7xl h-16 sm:h-20 px-4 sm:px-8 lg:px-12 bg-transparent'
+        }`}
+      >
         {/* Zone 1: Bold Red/Black JN Monogram + Jonayed Nasir */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 group whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink"
         >
-          <JonayedLogo size="md" />
-          <div className="flex flex-col leading-none">
-            <span className="font-name text-[17.5px] font-bold tracking-[-0.015em] text-[#111317] group-hover:text-[#E11D24] transition-colors">
+          <span className="shrink-0 transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
+            <JonayedLogo size={scrolled ? 'sm' : 'md'} />
+          </span>
+          <div className="flex flex-col leading-none min-w-0">
+            <span className="font-name text-[15px] sm:text-[17px] font-bold tracking-[-0.015em] text-[#111317] group-hover:text-[#E11D24] transition-colors truncate">
               {PORTFOLIO_CONFIG.owner.displayName}
             </span>
-            <span className="text-[10.5px] font-medium text-[#666D76] mt-1">
+            <span className="hidden sm:block text-[10.5px] font-medium text-[#5B636E] mt-0.5 truncate">
               {t.roleMini}
             </span>
           </div>
         </a>
 
-        {/* Zone 2: Clean centered single-line links with crimson active underline */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
+        {/* Zone 2: Spring-sliding active indicator desktop nav */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-1.5 py-1 rounded-full shrink-0"
+        >
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -90,108 +116,131 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative py-1 text-[13.5px] transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative px-3.5 py-1.5 text-[13.5px] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'font-bold text-[#E11D24]'
-                    : 'font-semibold text-[#111317]/75 hover:text-[#E11D24]'
+                    : 'font-semibold text-[#111317]/75 hover:text-[#111317]'
                 }`}
               >
-                {link.label}
                 {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 -translate-x-1/2 -bottom-1 w-5 h-[2.5px] rounded-full bg-[#E11D24]"
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#E11D24]/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] -z-10"
                   />
                 )}
+                {link.label}
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: ENG | BNG toggle + Crimson pill Contact button */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Zone 3: Liquid Glass ENG | বাংলা toggle + Magnetic Crimson CTA + Mobile Menu */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <div
             role="group"
             aria-label="Language switch"
-            className="inline-flex items-center p-0.5 rounded-full bg-[#ECEEF2] border border-[#E2E5EB] whitespace-nowrap"
+            className="inline-flex items-center p-0.5 rounded-full bg-black/[0.055] backdrop-blur-md shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] whitespace-nowrap"
           >
             <button
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`px-2.5 py-1 text-[11px] font-bold tracking-wide rounded-full transition-all cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-white text-[#111317] shadow-xs'
-                  : 'text-[#666D76] hover:text-[#111317]'
+              className={`relative px-2 sm:px-2.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-wide rounded-full transition-colors duration-200 cursor-pointer ${
+                lang === 'en' ? 'text-[#111317]' : 'text-[#5B636E] hover:text-[#111317]'
               }`}
             >
+              {lang === 'en' && (
+                <motion.span
+                  layoutId="nav-lang-pill"
+                  transition={{ type: 'spring', stiffness: 480, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-white shadow-[0_3px_10px_-3px_rgba(17,19,23,0.18)] -z-10"
+                />
+              )}
               ENG
             </button>
             <button
               type="button"
               onClick={() => setLang('bn')}
               aria-pressed={lang === 'bn'}
-              className={`font-bn px-3 py-1 text-[12px] font-bold leading-none rounded-full transition-all cursor-pointer ${
-                lang === 'bn'
-                  ? 'bg-white text-[#111317] shadow-xs'
-                  : 'text-[#666D76] hover:text-[#111317]'
+              className={`relative font-bn px-2.5 sm:px-3 py-1 text-[11px] sm:text-[12px] font-bold leading-none rounded-full transition-colors duration-200 cursor-pointer ${
+                lang === 'bn' ? 'text-[#111317]' : 'text-[#5B636E] hover:text-[#111317]'
               }`}
             >
+              {lang === 'bn' && (
+                <motion.span
+                  layoutId="nav-lang-pill"
+                  transition={{ type: 'spring', stiffness: 480, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-white shadow-[0_3px_10px_-3px_rgba(17,19,23,0.18)] -z-10"
+                />
+              )}
               বাংলা
             </button>
           </div>
 
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_8px_18px_-6px_rgba(225,29,36,0.48)] transition-all duration-200 whitespace-nowrap shrink-0"
-          >
-            {t.contactCta}
-            <Mail className="w-3.5 h-3.5" />
-          </a>
+          <div className="hidden sm:block">
+            <MagneticWrap strength={0.18}>
+              <a
+                href="#contact"
+                className="apple-gloss-sweep inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_10px_22px_-8px_rgba(225,29,36,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-colors duration-200 whitespace-nowrap shrink-0"
+              >
+                {t.contactCta}
+                <Mail className="w-3.5 h-3.5" />
+              </a>
+            </MagneticWrap>
+          </div>
 
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? t.closeMenu : t.openMenu}
             aria-expanded={isOpen}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#ECEEF2] bg-white text-[#111317] hover:border-[#E11D24] hover:text-[#E11D24] transition-colors cursor-pointer"
+            className="lg:hidden apple-glass-pill shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full text-[#111317] hover:text-[#E11D24] transition-colors cursor-pointer"
           >
             {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {isOpen && (
-        <div className="lg:hidden bg-white border-b border-[#ECEEF2] px-6 py-4 shadow-lg">
-          <nav aria-label="Mobile navigation" className="flex flex-col">
-            {navLinks.map((link) => (
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden mt-2 mx-2.5 sm:mx-6 rounded-[26px] apple-glass-strong px-5 py-4"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {navLinks.map((link, idx) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.035 }}
+                  onClick={() => setIsOpen(false)}
+                  className={`py-3 px-3 rounded-2xl text-[15px] flex items-center justify-between transition-colors ${
+                    activeId === link.id
+                      ? 'font-bold text-[#E11D24] bg-[#E11D24]/[0.08]'
+                      : 'font-semibold text-[#111317]/80 hover:bg-black/[0.04]'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                </motion.a>
+              ))}
               <a
-                key={link.href}
-                href={link.href}
+                href="#contact"
                 onClick={() => setIsOpen(false)}
-                className={`py-3 text-[15px] border-b border-[#ECEEF2] last:border-b-0 flex items-center justify-between ${
-                  activeId === link.id
-                    ? 'font-bold text-[#E11D24]'
-                    : 'font-semibold text-[#111317]/80'
-                }`}
+                className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_10px_22px_-8px_rgba(225,29,36,0.5)] transition-colors"
               >
-                <span>{link.label}</span>
-                {activeId === link.id && (
-                  <span className="w-2 h-2 rounded-full bg-[#E11D24]" />
-                )}
+                {t.contactCta}
+                <Mail className="w-4 h-4" />
               </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setIsOpen(false)}
-              className="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full transition-colors"
-            >
-              {t.contactCta}
-              <Mail className="w-4 h-4" />
-            </a>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
