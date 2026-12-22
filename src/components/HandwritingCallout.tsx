@@ -187,9 +187,23 @@ export function HandwritingCallout({
     let rafId = 0;
     let isVisible = true;
     let isTabVisible = document.visibilityState === 'visible';
-    let elapsed = hasMountedRef.current ? 0 : -1120; // Only wait for initial PageIntro curtain once
+    const introAlreadyDone =
+      hasMountedRef.current ||
+      Boolean((window as Window & { __portfolioIntroDone?: boolean }).__portfolioIntroDone);
+    let introReady = introAlreadyDone;
+    let elapsed = introAlreadyDone ? 0 : -260;
     hasMountedRef.current = true;
     let lastTs: number | null = null;
+
+    const onIntroDone = () => {
+      introReady = true;
+      elapsed = -240; // Brief graceful breath as curtain lifts
+      lastTs = null;
+      metrics = measure();
+    };
+    if (!introAlreadyDone) {
+      window.addEventListener('portfolio:intro-done', onIntroDone, { once: true });
+    }
 
     // Wait briefly for Caveat webfont so widths measure accurately
     document.fonts?.ready?.then(() => {
@@ -234,7 +248,14 @@ export function HandwritingCallout({
     const tick = (ts: number) => {
       rafId = window.requestAnimationFrame(tick);
 
-      if (!isVisible || !isTabVisible || root.offsetParent === null) {
+      if (!introReady && (window as Window & { __portfolioIntroDone?: boolean }).__portfolioIntroDone) {
+        introReady = true;
+        elapsed = -240;
+        lastTs = null;
+        metrics = measure();
+      }
+
+      if (!introReady || !isVisible || !isTabVisible || root.offsetParent === null) {
         lastTs = ts;
         return;
       }
@@ -393,6 +414,7 @@ export function HandwritingCallout({
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('portfolio:intro-done', onIntroDone);
       document.removeEventListener('visibilitychange', onVisibility);
       observer.disconnect();
     };

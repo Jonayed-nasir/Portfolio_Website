@@ -56,7 +56,8 @@ function ReelThumbnail({ reel }: { reel: VideoEntry }) {
     <img
       src={src}
       alt={reel.title}
-      loading="lazy"
+      loading="eager"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={advance}
       onLoad={(e) => {
@@ -131,6 +132,18 @@ export function ProjectsVideoSection() {
 
   useEffect(() => {
     let active = true;
+    let initialSignaled = false;
+    const signalReelsReady = () => {
+      if (initialSignaled) return;
+      initialSignaled = true;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          (window as Window & { __portfolioReelsReady?: boolean }).__portfolioReelsReady = true;
+          window.dispatchEvent(new CustomEvent('portfolio:reels-ready'));
+        });
+      });
+    };
+
     const loadReels = async () => {
       try {
         const response = await fetch(`/api/reels?order=${encodeURIComponent(reelsOrder)}`, {
@@ -143,6 +156,8 @@ export function ProjectsVideoSection() {
         }
       } catch {
         // Keep current reels silently on transient network error
+      } finally {
+        signalReelsReady();
       }
     };
 
