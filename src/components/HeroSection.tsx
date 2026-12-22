@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { XSocialIcon } from './TechBrandIcons';
 import { MagneticWrap } from './MotionPrimitives';
+import { HandwritingCallout } from './HandwritingCallout';
 
 export function HeroSection() {
   const { owner, featuredProduct, socialSlots } = PORTFOLIO_CONFIG;
@@ -209,7 +210,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Right Column: Apple Glass-Framed Portrait with continuous 3D parallax */}
-          <div className="lg:col-span-6 relative flex justify-center items-end">
+          <div className="lg:col-span-6 relative flex justify-center items-end pt-5 xl:pt-0">
             <motion.div
               style={{ y: portraitY, scale: portraitScale }}
               initial={{ opacity: 0, scale: 0.94, y: 24 }}
@@ -271,41 +272,22 @@ export function HeroSection() {
                   </p>
                 </div>
               </motion.a>
+              {/* Compact Mobile/Tablet Fountain-Pen Script Note Pill */}
+              <HandwritingCallout
+                variant="mobile"
+                line1={t.scriptLine1}
+                line2={t.scriptLine2}
+                line3={t.scriptLine3}
+              />
             </motion.div>
 
-            {/* Handwritten Script Callout */}
-            <motion.div
-              aria-hidden="true"
-              initial={{ opacity: 0, rotate: -14, scale: 0.9 }}
-              animate={{ opacity: 1, rotate: -7, scale: 1 }}
-              transition={{ duration: 0.72, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden xl:flex flex-col items-start absolute right-0 top-8 select-none"
-            >
-              <span className="font-script text-[2.3rem] font-bold leading-[0.95] text-[#111317]">
-                {t.scriptLine1}
-              </span>
-              <span className="font-script text-[2.3rem] font-bold leading-[0.95] text-[#111317]">
-                {t.scriptLine2}
-              </span>
-              <span className="font-script text-[2.3rem] font-bold leading-[0.95] text-[#E11D24]">
-                {t.scriptLine3}
-              </span>
-              <svg
-                viewBox="0 0 130 14"
-                fill="none"
-                className="w-28 h-3 mt-1 text-[#E11D24]"
-              >
-                <motion.path
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  d="M2 10C34 3 82 2 128 7"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </motion.div>
+            {/* Animated Fountain-Pen Handwritten Script Callout (Desktop) */}
+            <HandwritingCallout
+              variant="desktop"
+              line1={t.scriptLine1}
+              line2={t.scriptLine2}
+              line3={t.scriptLine3}
+            />
 
             {/* Animated Scroll Down Cue */}
             <a
