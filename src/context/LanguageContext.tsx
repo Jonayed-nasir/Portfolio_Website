@@ -9,35 +9,41 @@ interface LanguageContextValue {
   isBn: boolean;
 }
 
-const STORAGE_KEY = 'portfolio_lang_pref_v1';
+const STORAGE_KEY = 'portfolio_lang_pref_v2';
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>('en');
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'bn') {
-        setLangState(saved);
-      }
-    } catch {
-      // Ignore storage access errors
+function getInitialLanguage(): Language {
+  if (typeof window === 'undefined') return 'bn';
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'en' || saved === 'bn') {
+      return saved;
     }
-  }, []);
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'bn';
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Language>(getInitialLanguage);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+  }, [lang]);
+
+  const persistLang = (next: Language) => {
+    setLangState(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage access errors
     }
-  }, [lang]);
+  };
 
-  const setLang = (next: Language) => setLangState(next);
-  const toggleLang = () => setLangState((prev) => (prev === 'en' ? 'bn' : 'en'));
+  const setLang = (next: Language) => persistLang(next);
+  const toggleLang = () => persistLang(lang === 'en' ? 'bn' : 'en');
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggleLang, isBn: lang === 'bn' }}>
