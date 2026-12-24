@@ -8,6 +8,7 @@ export interface Translations {
     skills: string;
     product: string;
     projects: string;
+    books: string;
     contact: string;
     roleMini: string;
     contactCta: string;
@@ -172,6 +173,31 @@ export interface Translations {
     errEmail: string;
     sendBtn: string;
   };
+  books: {
+    backHome: string;
+    kicker: string;
+    heading: string;
+    subtitle: string;
+    countLabel: (count: number) => string;
+    freeShareNote: string;
+    byPrefix: string;
+    openBookLabel: string;
+    clickCoverHint: string;
+    downloadPdf: string;
+    downloadOptions: string;
+    viewDetails: string;
+    openPdf: string;
+    readyToDownload: string;
+    pdfPendingShort: string;
+    pdfPendingTitle: string;
+    pdfPendingDesc: string;
+    downloadSoonBtn: string;
+    closeModal: string;
+    shelfHeading: string;
+    shelfSubtitle: string;
+    upcomingBadge: string;
+    upcomingSlots: { index: string; title: string; subtitle: string }[];
+  };
   footer: {
     rights: string;
     tagline: string;
@@ -187,6 +213,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       skills: 'Skills',
       product: 'New Smart Agent',
       projects: 'Projects',
+      books: 'Books',
       contact: 'Contact',
       roleMini: 'AI Automation & Full Stack',
       contactCta: 'Contact Me',
@@ -474,6 +501,44 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       errEmail: 'Please enter a valid email address.',
       sendBtn: 'Prepare Message',
     },
+    books: {
+      backHome: 'Back to Portfolio',
+      kicker: 'READING SHELF',
+      heading: "Books I've Read",
+      subtitle:
+        'A personal shelf of books I have read and found genuinely useful for building better habits, clearer thinking, and stronger daily systems.',
+      countLabel: (count) => (count === 1 ? '1 book available' : `${count} books available`),
+      freeShareNote: 'PDF reading & download',
+      byPrefix: 'by',
+      openBookLabel: 'Open book details and download',
+      clickCoverHint: 'Click cover to view & download PDF',
+      downloadPdf: 'Download PDF',
+      downloadOptions: 'View & Download PDF',
+      viewDetails: 'Book Details',
+      openPdf: 'Read in Browser',
+      readyToDownload: 'PDF ready to download',
+      pdfPendingShort: 'PDF uploading soon',
+      pdfPendingTitle: 'PDF coming shortly',
+      pdfPendingDesc:
+        'The cover and book guide are live. Once the PDF file is added, the download button here will activate automatically.',
+      downloadSoonBtn: 'PDF Coming Soon',
+      closeModal: 'Close book details',
+      shelfHeading: 'Reading Collection',
+      shelfSubtitle: 'More useful books I finish reading will be shared here over time.',
+      upcomingBadge: 'Coming Soon',
+      upcomingSlots: [
+        {
+          index: '02',
+          title: 'Next Read',
+          subtitle: 'Mindset & productivity pick',
+        },
+        {
+          index: '03',
+          title: 'Upcoming Addition',
+          subtitle: 'Builder & technology reading',
+        },
+      ],
+    },
     footer: {
       rights: 'All rights reserved.',
       tagline: 'AI Automation Specialist & Full Stack Developer.',
@@ -487,6 +552,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       skills: 'দক্ষতা',
       product: 'New Smart Agent',
       projects: 'প্রজেক্ট',
+      books: 'বই',
       contact: 'যোগাযোগ',
       roleMini: 'এআই অটোমেশন ও ফুল স্ট্যাক',
       contactCta: 'যোগাযোগ করুন',
@@ -770,6 +836,44 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       errRequired: 'অনুগ্রহ করে নাম, ইমেইল এবং বার্তা পূরণ করুন।',
       errEmail: 'অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।',
       sendBtn: 'বার্তা প্রস্তুত করুন',
+    },
+    books: {
+      backHome: 'পোর্টফোলিওতে ফিরে যান',
+      kicker: 'পঠন তালিকা ও সংগ্রহ',
+      heading: 'আমার পড়া বই',
+      subtitle:
+        'নিজে পড়ে যেসব বই থেকে সত্যিই উপকার পেয়েছি এবং যেগুলো মানুষের অভ্যাস, চিন্তাভাবনা ও কাজের উন্নতিতে কাজে লাগবে বলে মনে করি, সেগুলো এখানে শেয়ার করা হলো।',
+      countLabel: (count) => `${count}টি বই যুক্ত করা হয়েছে`,
+      freeShareNote: 'PDF পড়া ও ডাউনলোড',
+      byPrefix: 'লেখক:',
+      openBookLabel: 'বইয়ের বিস্তারিত ও ডাউনলোড দেখুন',
+      clickCoverHint: 'PDF ডাউনলোড করতে কভারে ক্লিক করুন',
+      downloadPdf: 'PDF ডাউনলোড করুন',
+      downloadOptions: 'বিস্তারিত ও PDF ডাউনলোড',
+      viewDetails: 'বইয়ের বিবরণ',
+      openPdf: 'ব্রাউজারে পড়ুন',
+      readyToDownload: 'PDF ডাউনলোডের জন্য প্রস্তুত',
+      pdfPendingShort: 'PDF শীঘ্রই যুক্ত হচ্ছে',
+      pdfPendingTitle: 'PDF ফাইল শীঘ্রই আসছে',
+      pdfPendingDesc:
+        'বইটির কভার ও পরিচিতি প্রকাশ করা হয়েছে। PDF ফাইলটি যুক্ত করলেই এখান থেকে সরাসরি ডাউনলোড চালু হয়ে যাবে।',
+      downloadSoonBtn: 'PDF শীঘ্রই আসছে',
+      closeModal: 'বইয়ের বিবরণ বন্ধ করুন',
+      shelfHeading: 'বইয়ের তাক',
+      shelfSubtitle: 'সময়ের সাথে আরও পড়া ও উপকারী বই এখানে যুক্ত করা হবে।',
+      upcomingBadge: 'শীঘ্রই আসছে',
+      upcomingSlots: [
+        {
+          index: '02',
+          title: 'পরবর্তী বই',
+          subtitle: 'মাইন্ডসেট ও প্রোডাক্টিভিটি',
+        },
+        {
+          index: '03',
+          title: 'আসন্ন সংযোজন',
+          subtitle: 'প্রযুক্তি ও ক্যারিয়ার উন্নয়ন',
+        },
+      ],
     },
     footer: {
       rights: 'সর্বস্বত্ব সংরক্ষিত।',

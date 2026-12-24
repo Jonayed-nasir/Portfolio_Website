@@ -6,7 +6,13 @@ import { JonayedLogo } from './JonayedLogo';
 import { XSocialIcon } from './TechBrandIcons';
 import { MagneticWrap } from './MotionPrimitives';
 
-export function Footer() {
+import type { PageRoute } from '../App';
+
+interface FooterProps {
+  onNavigatePage: (page: PageRoute, sectionId?: string) => void;
+}
+
+export function Footer({ onNavigatePage }: FooterProps) {
   const { owner, featuredProduct, socialSlots } = PORTFOLIO_CONFIG;
   const { lang } = useLanguage();
   const navT = TRANSLATIONS[lang].nav;
@@ -33,7 +39,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-9">
         {/* Main Footer Row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <a href="#top" className="inline-flex items-center gap-2.5 whitespace-nowrap">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigatePage('home', 'top');
+            }}
+            className="inline-flex items-center gap-2.5 whitespace-nowrap"
+          >
             <JonayedLogo size="sm" />
             <div className="flex flex-col leading-none">
               <span className="font-name text-[16.5px] font-bold tracking-[-0.015em] text-[#111317]">
@@ -49,22 +62,74 @@ export function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-semibold text-[#5B636E]"
           >
-            <a href="#top" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'top');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.home}
             </a>
-            <a href="#skills" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#skills"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'skills');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.skills}
             </a>
-            <a href="#about" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'about');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.about}
             </a>
-            <a href="#new-smart-agent" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#new-smart-agent"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'new-smart-agent');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.product}
             </a>
-            <a href="#projects" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'projects');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.projects}
             </a>
-            <a href="#contact" className="hover:text-[#E11D24] transition-colors whitespace-nowrap">
+            <a
+              href="#/books"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('books');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
+              {navT.books}
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePage('home', 'contact');
+              }}
+              className="hover:text-[#E11D24] transition-colors whitespace-nowrap"
+            >
               {navT.contact}
             </a>
           </nav>

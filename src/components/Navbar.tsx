@@ -7,9 +7,16 @@ import { TRANSLATIONS } from '../data/translations';
 import { JonayedLogo } from './JonayedLogo';
 import { MagneticWrap } from './MotionPrimitives';
 
+import type { PageRoute } from '../App';
+
 const SECTION_IDS = ['top', 'skills', 'about', 'new-smart-agent', 'projects', 'contact'];
 
-export function Navbar() {
+interface NavbarProps {
+  currentPage: PageRoute;
+  onNavigatePage: (page: PageRoute, sectionId?: string) => void;
+}
+
+export function Navbar({ currentPage, onNavigatePage }: NavbarProps) {
   const { lang, setLang } = useLanguage();
   const t = TRANSLATIONS[lang].nav;
 
@@ -20,13 +27,14 @@ export function Navbar() {
 
   const { scrollYProgress } = useScroll();
 
-  const navLinks = [
-    { id: 'top', label: t.home, href: '#top' },
-    { id: 'skills', label: t.skills, href: '#skills' },
-    { id: 'about', label: t.about, href: '#about' },
-    { id: 'new-smart-agent', label: t.product, href: '#new-smart-agent' },
-    { id: 'projects', label: t.projects, href: '#projects' },
-    { id: 'contact', label: t.contact, href: '#contact' },
+  const navLinks: { id: string; label: string; href: string; page: PageRoute }[] = [
+    { id: 'top', label: t.home, href: '#top', page: 'home' },
+    { id: 'skills', label: t.skills, href: '#skills', page: 'home' },
+    { id: 'about', label: t.about, href: '#about', page: 'home' },
+    { id: 'new-smart-agent', label: t.product, href: '#new-smart-agent', page: 'home' },
+    { id: 'projects', label: t.projects, href: '#projects', page: 'home' },
+    { id: 'books', label: t.books, href: '#/books', page: 'books' },
+    { id: 'contact', label: t.contact, href: '#contact', page: 'home' },
   ];
 
   useEffect(() => {
@@ -45,6 +53,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (currentPage === 'books') return;
     if (typeof IntersectionObserver === 'undefined') return;
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       Boolean
@@ -64,7 +73,9 @@ export function Navbar() {
 
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [currentPage]);
+
+  const effectiveActiveId = currentPage === 'books' ? 'books' : activeId;
 
   return (
     <header
@@ -89,6 +100,10 @@ export function Navbar() {
         {/* Zone 1: Bold Red/Black JN Monogram + Jonayed Nasir */}
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigatePage('home', 'top');
+          }}
           className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink"
         >
           <span className="shrink-0 transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
@@ -107,16 +122,20 @@ export function Navbar() {
         {/* Zone 2: Spring-sliding active indicator desktop nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-1.5 py-1 rounded-full shrink-0"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 py-1 rounded-full shrink-0"
         >
           {navLinks.map((link) => {
-            const isActive = activeId === link.id;
+            const isActive = effectiveActiveId === link.id;
             return (
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage(link.page, link.page === 'home' ? link.id : undefined);
+                }}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative px-3.5 py-1.5 text-[13.5px] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                className={`relative px-2.5 xl:px-3.5 py-1.5 text-[13px] xl:text-[13.5px] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'font-bold text-[#E11D24]'
                     : 'font-semibold text-[#111317]/75 hover:text-[#111317]'
@@ -182,7 +201,11 @@ export function Navbar() {
             <MagneticWrap strength={0.18}>
               <a
                 href="#contact"
-                className="apple-gloss-sweep inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_10px_22px_-8px_rgba(225,29,36,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-colors duration-200 whitespace-nowrap shrink-0"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage('home', 'contact');
+                }}
+                className="apple-gloss-sweep inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 text-[13px] font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_10px_22px_-8px_rgba(225,29,36,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-colors duration-200 whitespace-nowrap shrink-0"
               >
                 {t.contactCta}
                 <Mail className="w-3.5 h-3.5" />
@@ -219,9 +242,13 @@ export function Navbar() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.035 }}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsOpen(false);
+                    onNavigatePage(link.page, link.page === 'home' ? link.id : undefined);
+                  }}
                   className={`py-3 px-3 rounded-2xl text-[15px] flex items-center justify-between transition-colors ${
-                    activeId === link.id
+                    effectiveActiveId === link.id
                       ? 'font-bold text-[#E11D24] bg-[#E11D24]/[0.08]'
                       : 'font-semibold text-[#111317]/80 hover:bg-black/[0.04]'
                   }`}
@@ -231,7 +258,11 @@ export function Navbar() {
               ))}
               <a
                 href="#contact"
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsOpen(false);
+                  onNavigatePage('home', 'contact');
+                }}
                 className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#E11D24] hover:bg-[#C8141A] rounded-full shadow-[0_10px_22px_-8px_rgba(225,29,36,0.5)] transition-colors"
               >
                 {t.contactCta}
